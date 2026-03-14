@@ -1,0 +1,38 @@
+shopping_list = []
+
+def add_item(item):
+    shopping_list.append(item)
+    print(item, "added to shopping list")
+
+def remove_item(item):
+    if item in shopping_list:
+        shopping_list.remove(item)
+        print(item, "removed from shopping list")
+    else:
+        print("Item not found")
+
+def display_items():
+    if shopping_list:
+        print("Shopping List:")
+        for i in shopping_list:
+            print("-", i)
+    else:
+        print("List is empty")
+
+while True:
+    print("\n1.Add Item\n2.Remove Item\n3.Display List\n4.Exit")
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        item = input("Enter item: ")
+        add_item(item)
+
+    elif choice == 2:
+        item = input("Enter item to remove: ")
+        remove_item(item)
+
+    elif choice == 3:
+        display_items()
+
+    elif choice == 4:
+        break
